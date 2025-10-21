@@ -51,18 +51,18 @@ def get_update():
 def download_update(ver):
     """下载更新"""
     try:
-        response = requests.get(f"http://127.0.0.1/api/mcmdupdate/{ver}",verify=False)
+        response = requests.get(f"http://127.0.0.1/api/mcmdupdate/v{ver}",verify=False)
         if response.text=="File not found":
             print(Fore.RED + f"File not found")
         else:
             #print(response.text)
             with open(sys.path[0].removesuffix(version)+ver+".zip","wb") as f:
                 f.write(response.content)
-            print(Fore.GREEN + f"Successfully downloaded to {sys.path[0]}{ver}")
-            path = sys.path[0]+ver+".zip"
+            print(Fore.GREEN + f"Successfully downloaded to {sys.path[0].removesuffix(version)}{ver}")
+            path = sys.path[0].removesuffix(version)+ver+".zip"
             with zipfile.ZipFile(path,"r") as zip_ref:
                 zip_ref.extractall()
-            print(Fore.GREEN + f"Successfully extracted to {sys.path[0]}",path)
+            print(Fore.GREEN + f"Successfully extracted to {sys.path[0].removesuffix(version)}{ver}",path)
     except Exception as e:
         print(Fore.RED + f"Download failed: {str(e)}")
 

@@ -151,9 +151,9 @@ while True:
                     
             except Exception as e:
                 print("Error: Can't connect to server",e)
-
+        
         elif code=="update":
-            download_update("v1.6.0")
+            download_update("1.6.0")
 
         else:
             for package in packages:
