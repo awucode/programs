@@ -1,0 +1,12 @@
+<!-- ah/new_msg.html -->
+{% block content %}
+  <h2>New Message</h2>
+  <form method="POST" action="{% url 'awu_hello:new_msg' %}">
+    {% csrf_token %}
+    
+    <!-- 渲染所有字段 -->
+    {{ form.as_p }}  <!-- 或手动渲染每个字段 -->
+    
+    <button type="submit">Submit</button>
+  </form>
+{% endblock %}

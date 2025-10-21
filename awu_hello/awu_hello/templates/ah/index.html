@@ -1,0 +1,148 @@
+{% load static %}
+<style>
+    a:hover{color:rgb(255,0,0);font-size:25px;}
+    .a{text-align: center;font-size:20px;}
+    a{color:blue;}
+    p{font-size:30px;text-align: center;}
+    .hello{font-size:40px;text-align:center;color:dodgerblue;}
+    #time{font-size:30px;text-align:center;color:rgb(0, 69, 142)}
+    .form-container{align-items:center;}
+    .div{position:fixed;display:flex;justify-content:space-between}
+    p#hellouser{font-size:20px!important;text-align:end!important;}
+    a#login{text-align:end!important;}
+</style>
+<link rel="stylesheet" type="text/css" href="{% static 'styles.css' %}"/>
+<div>
+<a href="{% url 'awu_hello:messages' %}" class="to">msgs</a>
+|
+<a href="{% url 'awu_hello:new_msg' %}" class="to">new_msg</a>
+|
+<a href="{% url 'awu_hello:open_source' %}" class="to">open_source</a>
+|
+<a href="{% url 'awu_hello:words' %}" class="to">words</a>
+|
+<a href="{% url 'awu_hello:add_word' %}" class="to">add_word</a>
+|
+{% if user.is_authenticated %}
+    <p id="hellouser" style="font-size:20px;display:inline;">Hello, {{user.username}}</p>
+{% else %}
+    <a href="{% url 'accounts:register' %}" class="to">register</a>
+    |
+    <a href="{% url 'accounts:login' %}" class="to" id="login">Log in</a>
+{% endif %}
+{% if user.is_authenticated %}
+    |
+    <form method="POST" action="{% url 'accounts:logout' %}" style="display:inline;align-items:right;text-align:right;">
+        {% csrf_token %}
+        <button type="submit">Log out</button>
+    </form>
+{% endif %}
+<hr/>
+</div>
+
+
+{% comment %} <div><p class="hello" id="no">hello</p></div> {% endcomment %}
+<p>微信号：xiaoawu-chengcheng</p>
+<p id="time"></p>
+<p class="a"><a href="http://hao.360.com">360</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="https://i-272.wwentua.com:446/05012100231459782bb/2025/04/05/205d4a3742b6ba9051657be3c017248a.zip?st=lPEBUj-KdUXyLfNuyAvDKg&e=1746107068&b=BwUAQ1MfBCEDsFesBfYD4gLrDt1QtguECdJbdlxpUHwBagEvU2BXfFJ9Um0KKg_c_c&fi=231459782&pid=110-52-109-2&up=2&mp=0&co=0">pcl</a>&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
+<a href="https://c1026.dmpdmp.com/124607f68c10988f20caee5494c78ee2/68137a3a/2024/10/30/354909475b1cd89f73c4a1327e62dbb5.exe?fn=[%E5%A6%82%E6%9E%9C%E6%89%93%E4%B8%8D%E5%BC%80%20PCL%20%E8%AF%B7%E5%AE%89%E8%A3%85%E8%BF%99%E4%B8%AA%E8%BF%90%E8%A1%8C%E7%8E%AF%E5%A2%83]%20.NET%20Framework%204.6.2.exe">.net</a>&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp</p>
+{% comment %} <p id="helloname"></p> {% endcomment %}
+
+ 
+
+    <script> 
+        function updateTime() { 
+            // 创建一个 Date 对象，它会自动获取当前时间 
+            const now = new Date(); 
+            // 获取年份 
+            const year = now.getFullYear();  
+            // 获取月份（注意：月份从 0 开始，所以要加 1） 
+            const month = String(now.getMonth()  + 1).padStart(2, '0'); 
+            // 获取日期 
+            const day = String(now.getDate()).padStart(2,  '0'); 
+            // 获取小时 
+            const hours = String(now.getHours()).padStart(2,  '0'); 
+            // 获取分钟 
+            const minutes = String(now.getMinutes()).padStart(2,  '0'); 
+            // 获取秒数 
+            const seconds = String(now.getSeconds()).padStart(2,  '0'); 
+            
+            let timez = `${year}-${month}-${day}\n现在是${hours}点整`;
+
+            let timeb = `${year}-${month}-${day}\n现在是${hours}点半`;
+
+            let timebz = `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+            if(minutes=='00'){
+                document.getElementById('time').textContent  = timez;
+            } else {
+                if(minutes=='30'){
+                    document.getElementById('time').textContent  = timeb;
+                } else {
+                    document.getElementById('time').textContent  = timebz;
+                }
+            }
+            // console.log(timebz+"hello");
+        } 
+ 
+        // 页面加载完成后立即更新时间 
+        updateTime(); 
+        // 每秒调用一次 updateTime 函数，实现时间的实时更新 
+        setInterval(updateTime, 1000); 
+    </script> 
+    
+    {% comment %} <script>
+        function handleForm(event) {
+            event.preventDefault();  // 阻止默认提交 
+            const formData = new FormData(event.target);  // 获取表单数据 
+            const data = Object.fromEntries(formData.entries());  // 转换为JSON对象 
+            console.log(data);  
+            var hellotxtw = "名字无效！";
+            var hellotxt = `${data.txt}，你好！`;
+            if(!data.txt || data.txt.trim().length === 0){
+                document.getElementById("helloname").textContent = hellotxtw;
+            } else {
+                document.getElementById("helloname").textContent = hellotxt;
+            }
+            
+    }
+    </script> {% endcomment %}
+
+    {% comment %} <script>
+        var id; // 将id声明在全局作用域
+
+    function beautiful(){
+        var a = Math.random()*256;
+        var b = Math.random()*256;
+        var c = Math.random()*256;
+        var n = Math.random()*100;
+        var str = `rgb(${a},${b},${c})`;
+        document.getElementById("no").style.color = str;
+        document.getElementById("no").style.fontSize = n + "px"; // 添加px单位
+        }
+
+    function startAnimation() {
+        id = setInterval(beautiful, 10);
+        console.log("Interval started with ID:", id);
+    }
+
+    function stop(){
+        clearInterval(id); // 使用保存的ID
+        console.log("Interval stopped, ID was:", id);
+    }
+
+
+    </script> {% endcomment %}
+{% comment %} <form id="name" action="#" method="POST" onsubmit="handleForm(event)">
+    输入你的名字：<input type="text" name="txt"/>
+    <br/>
+    <input type="submit" onsubmit="handleForm(event)"/>
+</form> {% endcomment %}
+{% comment %} <form method="POST" onsubmit="startAnimation()">
+    {% csrf_token %}
+    <button type="submit">千万别点</button>
+</form>
+<form method="POST" onsubmit="stop()">
+    {% csrf_token %}
+    <button type="submit">停下他</button>
+</form>{% endcomment %}

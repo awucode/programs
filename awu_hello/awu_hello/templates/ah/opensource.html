@@ -1,0 +1,36 @@
+{% block content %}
+{% load static %}
+<link rel="stylesheet" type="text/css" href="{% static 'styles.css' %}"/>
+<a href="{% url 'awu_hello:index' %}" class="to">index</a>
+|
+<a href="{% url 'awu_hello:messages' %}" class="to">msgs</a>
+|
+<a href="{% url 'awu_hello:new_msg' %}" class="to">new_msg</a>
+|
+<a href="{% url 'awu_hello:words' %}" class="to">words</a>
+|
+<a href="{% url 'awu_hello:add_word' %}" class="to">add_word</a>
+|
+
+{% if user.is_authenticated %}
+    <p id="hellouser" style="font-size:20px;display:inline;">Hello, {{user.username}}</p>
+{% else %}
+    <a href="{% url 'accounts:login' %}" class="to" id="login">Log in</a>
+{% endif %}
+<hr/>
+<style>
+  li{font-size:25px;}
+  #title{font-size:30px;}
+</style>
+<p id="title">Download: </p>
+<ul>
+  {% for name,text in data %}
+    <li>
+    <div style="border:1px solid black;border-radius:5px;padding:10px;margin:10px;">
+<a href="{% static 'downloads/'|add:name %}">{{ name }}</a>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;{{ text }}</p>
+    </div>
+    </li>
+  {% endfor %}
+</ul>
+{% endblock content %}

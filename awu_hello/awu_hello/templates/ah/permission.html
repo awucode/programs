@@ -1,0 +1,15 @@
+<h1>Permission Denied</h1>
+<p>You haven't permission to delete message(word)!</p>
+<a href="/">Go to Home(3 seconds)</a>
+<script>
+    a = document.querySelector("a");
+    setTimeout(function(){
+        window.location.href = "/";
+    }, 3000);
+    setTimeout(function(){
+        a.innerHTML = "Go to Home(2 seconds)"
+    }, 1000);
+    setTimeout(function(){
+        a.innerHTML = "Go to Home(1 second)"
+    }, 2000);
+</script>

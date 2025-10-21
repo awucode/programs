@@ -1,0 +1,51 @@
+{% load static %}
+<style>
+    li {font-size:27px;color:rgb(0, 0, 150)}
+    p {font-size:30px;}
+    /* 添加消息项样式 */
+    .msg-item { 
+        margin: 20px 0;
+        padding: 15px;
+        border-bottom: 1px solid #eee;
+    }
+</style>
+<link rel="stylesheet" type="text/css" href="{% static 'styles.css' %}"/>
+
+<a href="{% url 'awu_hello:index' %}" class="to">index</a>  <!-- 使用class统一样式 -->
+|
+<a href="{% url 'awu_hello:new_msg' %}" class="to">new_msg</a>
+|
+<a href="{% url 'awu_hello:open_source' %}" class="to">open_source</a>
+|
+<a href="{% url 'awu_hello:words' %}" class="to">words</a>
+|
+<a href="{% url 'awu_hello:add_word' %}" class="to">add_word</a>
+|
+{% if user.is_authenticated %}
+    <p id="hellouser" style="font-size:20px;display:inline;">Hello, {{user.username}}</p>
+{% else %}
+    <a href="{% url 'accounts:login' %}" class="to" id="login">Log in</a>
+{% endif %}
+<hr/>
+
+{% block content %}
+    <p>Messages</p>
+
+
+    <ul>
+        {% for msg in msgs %}
+            <li class="msg-item">
+                <p>{{ msg.text|linebreaks }}</p>
+                <p class="msg-meta">
+                    <span class="msg-name">Name: {{ msg.name }}</span>
+                    <span class="msg-time">Time: {{ msg.date_added|date:"Y-m-d H:i" }}</span>
+                    {% if user.is_superuser %}
+                        <a href="{% url 'awu_hello:delete_msg' msg.id %}">Delete</a>
+                    {% endif %}
+                </p>
+            </li>
+        {% empty %}
+            <li class="empty-msg">No messages have been added yet.</li>
+        {% endfor %}
+    </ul>
+{% endblock content %}

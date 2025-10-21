@@ -1,0 +1,46 @@
+{% block context %}
+<a href="{% url 'awu_hello:messages' %}" class="to">msgs</a>
+|
+<a href="{% url 'awu_hello:new_msg' %}" class="to">new_msg</a>
+|
+<a href="{% url 'awu_hello:open_source' %}" class="to">open_source</a>
+|
+<a href="{% url 'awu_hello:index' %}" class="to">index</a>
+|
+<a href="{% url 'awu_hello:add_word' %}" class="to">add_word</a>
+|
+{% if user.is_authenticated %}
+    <p id="hellouser" style="font-size:20px;display:inline;">Hello, {{user.username}}</p>
+{% else %}
+    <a href="{% url 'accounts:register' %}" class="to">register</a>
+    |
+    <a href="{% url 'accounts:login' %}" class="to" id="login">Log in</a>
+{% endif %}
+{% if user.is_authenticated %}
+    |
+    <form method="POST" action="{% url 'accounts:logout' %}" style="display:inline;align-items:right;text-align:right;">
+        {% csrf_token %}
+        <button type="submit">Log out</button>
+    </form>
+{% endif %}
+<h2>Words:</h2>
+<ul>
+    {% for word in words %}
+    <li>
+    <a href="{% url 'awu_hello:word_detail' word.id %}">{{ word.title }}</a>
+    author: {{ word.author }}
+    date: {{ word.date_added }}
+    {% if user.username == word.author %}
+    <a href="{% url 'awu_hello:edit_word' word.id %}">Edit</a>
+    {% endif %}
+    {% if user.username == word.author or user.is_superuser %}
+    <a href="{% url 'awu_hello:delete_word' word.id %}">Delete</a>
+    {% endif %}
+    </li>
+    {% empty %}
+    <li>No words found.</li>
+    <li><a href="{% url 'awu_hello:add_word' %}">Add a word</a></li>
+    {% endfor %}
+
+</ul>
+{% endblock %}

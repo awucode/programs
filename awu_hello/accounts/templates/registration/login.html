@@ -1,0 +1,13 @@
+{% block content %}
+
+    {% if form.errors %}
+        Please you try again!
+    {% endif %} 
+    <form action="{% url 'accounts:login' %}" method='post'>
+        {% csrf_token %}
+        {{ form.as_div }}
+
+        <button name="submit">Log in</button>
+    </form>
+
+{% endblock content %}

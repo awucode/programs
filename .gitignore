@@ -1,0 +1,6 @@
+*.pyc
+awu_hello/ah_env/
+awu_hello/ahenv/
+*.sqlite3
+*.ini
+*.bat

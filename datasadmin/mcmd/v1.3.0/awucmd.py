@@ -1,0 +1,128 @@
+"""
+My name : LiChengkun
+Filename : cmd.py
+Write time : 2025/5/25 8:00
+this code is a cmd.
+update log:
+main update:third-party package
+other update:
+1.
+2.
+3.
+awu~
+"""
+
+from packages import *
+init(autoreset=True)
+
+vpackage = import_module("packages")
+
+load = input("do you want load in compter?")
+if load.lower() == "y":
+    load_in_compter()
+
+while True:
+    try:
+        code = input("> ").strip().lower()
+        
+        if code == "mkfile":
+            filename = input("Filename: ")
+            if find(filename, vpackage.nowpath):
+                print(Fore.RED + f"File '{filename}' already exists!")
+                continue
+            content = input("Content (optional): ")
+            new_file = File(filename, content, "file")
+            vpackage.nowpath.append(new_file)
+            print(Fore.GREEN + f"File '{filename}' created")
+            
+        elif code == "mkdir":
+            dirname = input("Directory name: ")
+            if find(dirname, vpackage.nowpath, "dir"):
+                print(Fore.RED + f"Directory '{dirname}' already exists!")
+                continue
+            new_dir = File(dirname, [], "dir")
+            vpackage.nowpath.append(new_dir)
+            print(Fore.GREEN + f"Directory '{dirname}' created")
+            
+        elif code == "cd":
+            dirname = input("Directory name (or '..'): ").strip()
+            if dirname == "..":
+                if vpackage.path_stack:
+                    vpackage.nowpath = vpackage.path_stack.pop()[1]  # 获取上一级目录对象
+                else:
+                    vpackage.nowpath = vpackage.systemfiles[:]
+            else:
+                target = find(dirname, vpackage.nowpath, "dir")
+                if target:
+                    vpackage.path_stack.append((dirname, vpackage.nowpath))  # 存储当前目录名和对象
+                    vpackage.nowpath = target.data
+                else:
+                    print(Fore.RED + f"Directory '{dirname}' not found")
+
+                    
+        elif code == "ls":
+            dirname = input("Directory (leave empty for current): ").strip()
+            if not dirname:
+                # print(vpackage.nowpath)
+                lsview(vpackage.nowpath)
+            else:
+                target = find(dirname, vpackage.systemfiles, "dir")
+                if target:
+                    lsview(target.data)
+                else:
+                    print(Fore.RED + f"Directory '{dirname}' not found")
+                    
+        elif code == "refile":
+            filename = input("Filename: ")
+            file = find(filename, vpackage.nowpath)
+            if file:
+                print(f"Current properties: {file.filename} | {file.type} | Hidden: {file.h}")
+                new_data = input("New data (leave empty to keep): ")
+                change_type = input("Change type (filename/data/h): ").lower()
+                if new_data:
+                    file.change_file(new_data, change_type)
+                    print(Fore.GREEN + "File updated")
+            else:
+                print(Fore.RED + f"File '{filename}' not found")
+                
+        elif code == "print":
+            filename = input("Filename: ")
+            file = find(filename, vpackage.nowpath)
+            if file:
+                print(f"\nContents of {filename}:")
+                print("-" * 40)
+                print(file.data if file.data else "(Empty file)")
+                print("-" * 40)
+            else:
+                print(Fore.RED + f"File '{filename}' not found")
+                
+        elif code == "pwd":
+            path = get_full_path()
+            print(Fore.BLUE + f"Current path: {path}")
+            
+        elif code == "help":
+            print_help()
+            
+        elif code == "exit":
+            save = input("Do you want save to compter?(y/n)")
+            if save.lower() == "y":
+                save_to_compter()
+            
+            print(Fore.CYAN + "Exiting file system...")
+            break
+            
+        elif code == "loadpackage":
+            load_third_party_package()
+
+        else:
+            for package in packages:
+                if code in package.codes.keys():
+                    package.codes[code](vpackage)
+                    break
+            else:
+                print(Fore.RED + f"Unknown command: {code}. Type 'help' for available commands")
+            
+    except KeyboardInterrupt:
+        print("\nUse 'exit' to quit")
+    except Exception as e:
+        print(Fore.RED + f"Error: {str(e)}")
